@@ -27,6 +27,7 @@ import {
     CalendarDays,
     Send,
     MessageSquare,
+    Coffee,
 } from "lucide-react"
 import { SiGithub, SiX, SiLeetcode, SiCodeforces, SiCodechef } from "react-icons/si"
 import { FaLinkedin } from "react-icons/fa6"
@@ -42,7 +43,7 @@ import {
     CommandShortcut,
 } from "@/components/ui/command"
 import { projectsData } from "@/data/projectsData"
-import { handles, bookingLink, email, resume } from "@/data/links"
+import { handles, bookingLink, buyMeACoffeeLink, email, resume } from "@/data/links"
 
 const itemClass = "rounded-lg py-3 cursor-pointer"
 const kbdClass =
@@ -276,6 +277,12 @@ export function CommandMenu() {
                             <span>Download résumé</span>
                             <CommandShortcut className={kbdClass}>shift + R</CommandShortcut>
                         </CommandItem>
+                        {buyMeACoffeeLink && (
+                            <CommandItem value="action buy me a coffee support donate sponsor tip" onSelect={() => runCommand(() => openExternal(buyMeACoffeeLink))} className={itemClass}>
+                                <Coffee className="mr-2 h-4 w-4 text-zinc-500" />
+                                <span>Buy me a coffee</span>
+                            </CommandItem>
+                        )}
                         <CommandItem value="action copy link url share" onSelect={() => runCommand(() => navigator.clipboard.writeText(window.location.href))} className={itemClass}>
                             <Copy className="mr-2 h-4 w-4 text-zinc-500" />
                             <span>Copy link to page</span>

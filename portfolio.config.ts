@@ -59,6 +59,12 @@ export const portfolio = {
   bookingLink: "https://cal.com/parascodes/30min",
 
   /**
+   * Buy Me a Coffee username, not a URL - the code builds the link. Shown as a
+   * quiet pill in the footer and in the command menu. Set to "" to hide both.
+   */
+  buyMeACoffee: "parascodes",
+
+  /**
    * Search Console verification. Paste the `content` value from Google's
    * "HTML tag" method here - just the token, not the whole <meta> tag. Left
    * empty, no verification tag is emitted.

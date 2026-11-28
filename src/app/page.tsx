@@ -13,7 +13,7 @@ import { FooterBackground } from "@/components/FooterBackground";
 import { RightNavbar } from "@/components/RightNavbar";
 import { CommandMenu } from "@/components/command-menu";
 import Link from "next/link";
-import { bookingLink } from "@/data/links";
+import { bookingLink, buyMeACoffeeLink } from "@/data/links";
 import { portfolio } from "~/portfolio.config";
 import { CleanHash } from "@/components/CleanHash";
 import { GuestbookNotes } from "@/components/GuestbookNotes";
@@ -28,7 +28,7 @@ import SocialHoverCard from "@/components/pixel-perfect/social-hover-card";
 import { BannerParticles } from "@/components/BannerParticles";
 import Image from "next/image";
 import { SiGithub, SiLeetcode } from "react-icons/si";
-import { Eye, MessageSquare } from "lucide-react";
+import { Coffee, Eye, MessageSquare } from "lucide-react";
 
 
 const lightBannerPlaceholder =
@@ -634,6 +634,17 @@ export default async function Home() {
             >
               <SiGithub className="h-3 w-3" aria-hidden="true" />
               Source on GitHub
+            </a>
+          )}
+          {buyMeACoffeeLink && (
+            <a
+              href={buyMeACoffeeLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 rounded-[6px] border border-black/5 bg-zinc-50 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400 transition-colors hover:text-zinc-700 dark:border-white/5 dark:bg-[#09090b] dark:text-zinc-600 dark:hover:text-zinc-300"
+            >
+              <Coffee className="h-3 w-3" aria-hidden="true" />
+              Buy me a coffee
             </a>
           )}
           {/* Not a link: the same pill shape, minus the hover affordance. Hidden
