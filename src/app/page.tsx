@@ -227,6 +227,25 @@ export default async function Home() {
                 Résumé
               </div>
             </SoftPillButton>
+
+            {/* Outside the mapped list: the others wrap in SocialHoverCard,
+                which needs a fetched profile. There is no API to read a Buy Me
+                a Coffee page from, so it sits beside Résumé as a plain pill. */}
+            {buyMeACoffeeLink && (
+              <SoftPillButton
+                as="a"
+                href={buyMeACoffeeLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="secondary"
+                className="px-3 py-1.5 !text-[12px]"
+              >
+                <div className="flex items-center gap-1.5 opacity-70 group-hover:opacity-100 transition-opacity duration-300">
+                  <Coffee className="w-3.5 h-3.5" aria-hidden="true" />
+                  Buy me a coffee
+                </div>
+              </SoftPillButton>
+            )}
           </div>
         </div>
 
@@ -634,17 +653,6 @@ export default async function Home() {
             >
               <SiGithub className="h-3 w-3" aria-hidden="true" />
               Source on GitHub
-            </a>
-          )}
-          {buyMeACoffeeLink && (
-            <a
-              href={buyMeACoffeeLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-[6px] border border-black/5 bg-zinc-50 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400 transition-colors hover:text-zinc-700 dark:border-white/5 dark:bg-[#09090b] dark:text-zinc-600 dark:hover:text-zinc-300"
-            >
-              <Coffee className="h-3 w-3" aria-hidden="true" />
-              Buy me a coffee
             </a>
           )}
           {/* Not a link: the same pill shape, minus the hover affordance. Hidden
