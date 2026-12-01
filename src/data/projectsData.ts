@@ -94,6 +94,19 @@ export const techNames: Record<TechKey, string> = {
 
 export const projectsData: Project[] = [
   {
+    slug: "resourcehive",
+    title: "ResourceHive",
+    imageTitle: "Resources worth your time, hand-picked.",
+    src: "/project-image/resourcehive.png",
+    description: "Search for the best system design resources and you get SEO. ResourceHive is the opposite: 180+ resources across 15 shelves - DSA, CS core, system design, AI engineering, security - each one hand-picked because somebody actually used it, and ranked on its shelf by Hive score. Suggest one by tagging @resourcehivebot on X.",
+    tech: ["next", "react", "ts", "tailwind"],
+    video: "/project-video/resourcehive.mp4",
+    github: "",
+    live: "https://resourcehive.dev",
+    status: "live",
+    hasPin: true,
+  },
+  {
     slug: "cp-mac",
     title: "cp-mac",
     imageTitle: "Same code. Now it runs.",
