@@ -104,6 +104,7 @@ export const projectsData: Project[] = [
     github: "",
     live: "https://resourcehive.dev",
     status: "live",
+    backgroundImage: "/project-hover-resourcehive.webp",
     hasPin: true,
   },
   {
@@ -116,6 +117,7 @@ export const projectsData: Project[] = [
     video: "/project-video/cp-mac.mp4",
     github: "https://github.com/Paras-ydv/cp-mac",
     status: "live",
+    backgroundImage: "/project-hover-cp-mac.webp",
     hasPin: true,
   },
   {
