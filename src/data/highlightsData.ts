@@ -48,6 +48,17 @@ export const highlightsData: Highlight[] = [
     link: "https://www.linkedin.com/posts/parascodes_hacktoberfest2026-opensource-developercommunity-ugcPost-7528916724457574400-Q79S/",
   },
   {
+    id: "samsung-prism-2026",
+    title: "Completed the Samsung PRISM research internship on Wi-Fi RTT localization",
+    badge: "Samsung PRISM",
+    image: "/highlights/samsung-prism.webp",
+    imageWidth: 800,
+    imageHeight: 566,
+    imageFit: "contain",
+    cardWidth: 300,
+    link: "https://www.linkedin.com/feed/update/urn:li:activity:7543881120879362049/",
+  },
+  {
     id: "databricks-hackathon",
     title: "Finalist at the Databricks Campus Hackathon - top 10 of 700+ teams",
     badge: "Databricks",
