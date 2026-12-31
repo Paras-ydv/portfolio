@@ -11,6 +11,8 @@ import { DsaStats } from "@/components/DsaStats";
 import { Education } from "@/components/Education";
 import { FooterBackground } from "@/components/FooterBackground";
 import { SiteFooter } from "@/components/SiteFooter";
+import { FooterScene } from "@/components/FooterScene";
+import { AmbientGlow } from "@/components/AmbientGlow";
 import { RightNavbar } from "@/components/RightNavbar";
 import { CommandMenu } from "@/components/command-menu";
 import Link from "next/link";
@@ -45,6 +47,7 @@ export default async function Home() {
 
   return (
     <div className="min-h-screen w-full bg-white dark:bg-black relative overflow-x-hidden transition-colors duration-300">
+      <AmbientGlow />
       <CleanHash />
 
       {/* Right Side Blueprint Navigation */}
@@ -689,6 +692,8 @@ export default async function Home() {
 
           <SiteFooter visitors={visitors.visitors > 0 ? visitors.visitors : undefined} />
         </div>
+
+        <FooterScene />
 
       </div>
 
