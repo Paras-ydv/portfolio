@@ -10,6 +10,7 @@ import { Hackathons } from "@/components/Hackathons";
 import { DsaStats } from "@/components/DsaStats";
 import { Education } from "@/components/Education";
 import { FooterBackground } from "@/components/FooterBackground";
+import { SiteFooter } from "@/components/SiteFooter";
 import { RightNavbar } from "@/components/RightNavbar";
 import { CommandMenu } from "@/components/command-menu";
 import Link from "next/link";
@@ -670,8 +671,8 @@ export default async function Home() {
           )}
         </div>
 
-        {/* Fading Grid Filler */}
-        <div className="flex-grow w-[calc(100%+32px)] -mx-4 h-[300px] relative mt-4">
+        {/* Footer, over the fading grid - the grid used to fill this space alone */}
+        <div className="relative mt-4 w-[calc(100%+32px)] -mx-4 flex-grow px-4">
           {/* Top full-width line */}
           <div
             className="absolute top-0 left-[-100vw] right-[-100vw] h-0 border-t border-black/30 dark:border-white/[0.15] pointer-events-none z-10"
@@ -685,6 +686,8 @@ export default async function Home() {
           <div className="absolute top-0 right-0 w-[2px] h-[2px] bg-black/50 dark:bg-white/[0.25] translate-x-1/2 -translate-y-1/2 pointer-events-none z-20" />
 
           <FooterBackground />
+
+          <SiteFooter visitors={visitors.visitors > 0 ? visitors.visitors : undefined} />
         </div>
 
       </div>
