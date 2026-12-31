@@ -4,11 +4,13 @@ import { BannerParticles } from "@/components/BannerParticles";
 /**
  * The illustrated band the page comes to rest on.
  *
- * The hero opens on this artwork and the footer closes on it, so the page is
- * book-ended rather than just stopping. It is anchored to the bottom of the
- * frame (`object-bottom`) so you get the flower field and the seated figure
- * rather than the empty sky, and masked to nothing at the top so it emerges out
- * of the page instead of starting on a hard edge.
+ * Same world as the hero, deliberately not the same picture: the hero is the
+ * wide shot with sky, horizon and the seated figure, and this is a macro crop
+ * of the flower field alone - no figure, no horizon. Running the identical
+ * image top and bottom read as a repeat rather than a book-end.
+ *
+ * Masked to nothing at the top so it emerges out of the page instead of
+ * starting on a hard edge.
  *
  * Full-bleed: it breaks the content column deliberately, which is the whole
  * effect. The petals are the same canvas the hero uses.
@@ -28,7 +30,7 @@ export function FooterScene() {
         style={{ maskImage: FADE, WebkitMaskImage: FADE }}
       >
         <Image
-          src="/banner-light.jpg"
+          src="/footer-field-light.webp"
           alt=""
           fill
           sizes="100vw"
@@ -36,7 +38,7 @@ export function FooterScene() {
           className="object-cover object-bottom dark:hidden"
         />
         <Image
-          src="/banner-dark.jpg"
+          src="/footer-field-dark.webp"
           alt=""
           fill
           sizes="100vw"
