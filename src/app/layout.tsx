@@ -59,6 +59,22 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${doto.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col dark:bg-black dark:text-zinc-50 transition-colors duration-300">
+        {/*
+          Arms the scroll reveal before the body is parsed, so the first paint
+          is already the hidden state and there is no flash of a full page
+          collapsing into place. It is deliberately not an effect: by the time
+          React hydrates, the page has been visible for a while.
+
+          Readers who asked for reduced motion never get the class, which
+          leaves every `[data-reveal]` section at its plain, visible state.
+        */}
+        <script
+          id="reveal-ready"
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reveal-ready')}catch(e){}",
+          }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

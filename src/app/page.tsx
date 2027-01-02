@@ -13,6 +13,9 @@ import { FooterBackground } from "@/components/FooterBackground";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FooterScene } from "@/components/FooterScene";
 import { AmbientGlow } from "@/components/AmbientGlow";
+import { ScrollReveal } from "@/components/ScrollReveal";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { BackToTop } from "@/components/BackToTop";
 import { RightNavbar } from "@/components/RightNavbar";
 import { CommandMenu } from "@/components/command-menu";
 import Link from "next/link";
@@ -48,6 +51,9 @@ export default async function Home() {
   return (
     <div className="min-h-screen w-full bg-white dark:bg-black relative overflow-x-hidden transition-colors duration-300">
       <AmbientGlow />
+      <ScrollProgress />
+      <ScrollReveal />
+      <BackToTop />
       <CleanHash />
 
       {/* Right Side Blueprint Navigation */}
@@ -181,7 +187,7 @@ export default async function Home() {
         </div>
 
         {/* Socials */}
-        <div id="contact" className="mt-6 scroll-mt-24">
+        <div id="contact" data-reveal className="mt-6 scroll-mt-24">
           <h2 className="text-[14px] text-zinc-500 mb-2">Here are my <span className="font-medium text-zinc-800 dark:text-zinc-200">socials</span></h2>
           <div className="flex flex-wrap gap-1.5">
             {[
@@ -254,7 +260,7 @@ export default async function Home() {
         </div>
 
         {/* Experiences */}
-        <div id="experience" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
+        <div id="experience" data-reveal className="mt-6 flex flex-col relative z-10 scroll-mt-24">
           {/* Top full-width line */}
           <div
             className="absolute top-0 left-[-100vw] right-[-100vw] h-0 border-t border-black/30 dark:border-white/[0.15] pointer-events-none"
@@ -306,7 +312,7 @@ export default async function Home() {
         </div>
 
         {/* Projects */}
-        <div id="projects" className="mt-0 flex flex-col relative z-10 scroll-mt-24">
+        <div id="projects" data-reveal className="mt-0 flex flex-col relative z-10 scroll-mt-24">
           <div className="py-2 relative mt-1">
             <h2 className="text-[18px] font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">Projects</h2>
 
@@ -350,7 +356,7 @@ export default async function Home() {
 
 
         {/* Hackathons */}
-        <div id="hackathons" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
+        <div id="hackathons" data-reveal className="mt-6 flex flex-col relative z-10 scroll-mt-24">
 
           {/* Top full-width line */}
           <div
@@ -379,7 +385,7 @@ export default async function Home() {
 
 
         {/* DSA & Competitive Programming */}
-        <div id="dsa" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
+        <div id="dsa" data-reveal className="mt-6 flex flex-col relative z-10 scroll-mt-24">
 
           {/* Top full-width line */}
           <div
@@ -405,7 +411,7 @@ export default async function Home() {
 
 
         {/* Skills */}
-        <div id="skills" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
+        <div id="skills" data-reveal className="mt-6 flex flex-col relative z-10 scroll-mt-24">
           {/* Top full-width line */}
           <div
             className="absolute top-0 left-[-100vw] right-[-100vw] h-0 border-t border-black/30 dark:border-white/[0.15] pointer-events-none"
@@ -455,7 +461,7 @@ export default async function Home() {
 
 
         {/* Education & Certifications */}
-        <div id="education" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
+        <div id="education" data-reveal className="mt-6 flex flex-col relative z-10 scroll-mt-24">
 
           {/* Top full-width line */}
           <div
@@ -481,7 +487,7 @@ export default async function Home() {
 
         {/* Blogs */}
         {portfolio.sections.blog && (
-          <div id="blogs" className="mt-6 flex flex-col relative scroll-mt-24">
+          <div id="blogs" data-reveal className="mt-6 flex flex-col relative scroll-mt-24">
             {/* Top full-width line */}
             <div
               className="absolute top-0 left-[-100vw] right-[-100vw] h-0 border-t border-black/30 dark:border-white/[0.15] pointer-events-none"
@@ -528,7 +534,7 @@ export default async function Home() {
         )}
 
         {/* Anime & Music */}
-        <div id="anime" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
+        <div id="anime" data-reveal className="mt-6 flex flex-col relative z-10 scroll-mt-24">
           {/* Top full-width line */}
           <div
             className="absolute top-0 left-[-100vw] right-[-100vw] h-0 border-t border-black/30 dark:border-white/[0.15] pointer-events-none"
@@ -552,7 +558,7 @@ export default async function Home() {
         </div>
 
         {/* Highlights */}
-        <div id="highlights" className="mt-6 flex flex-col relative z-10 scroll-mt-24">
+        <div id="highlights" data-reveal className="mt-6 flex flex-col relative z-10 scroll-mt-24">
           {/* Top full-width line */}
           <div
             className="absolute top-0 left-[-100vw] right-[-100vw] h-0 border-t border-black/30 dark:border-white/[0.15] pointer-events-none"
@@ -597,7 +603,7 @@ export default async function Home() {
         </div>
 
         {/* Guestbook notes */}
-        <div id="guestbook" className="mt-6 flex flex-col relative scroll-mt-24">
+        <div id="guestbook" data-reveal className="mt-6 flex flex-col relative scroll-mt-24">
           <div
             className="absolute top-0 left-[-100vw] right-[-100vw] h-0 border-t border-black/30 dark:border-white/[0.15] pointer-events-none"
             style={{ maskImage: 'repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)', WebkitMaskImage: 'repeating-linear-gradient(to right, black 0, black 1px, transparent 1px, transparent 6px)' }}
