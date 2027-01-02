@@ -21,6 +21,9 @@ const REVALIDATE = 3600;
 
 const COUNT_URL = "https://api.vercel.com/v1/query/web-analytics/visits/count";
 
+/** Hobby serves the latest 31 days; 30 keeps a day's clearance from that edge. */
+const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+
 /**
  * Vercel's Hobby plan guarantees a one-month reporting window, so an unbounded
  * `visits/count` stops being an all-time figure about a month from any given
@@ -48,9 +51,21 @@ async function liveCounts(): Promise<Omit<VisitorMetrics, "stale">> {
   // the cache key, so a timestamp that moved every render would miss the cache
   // every time and call the API on every request; snapped, it is stable for
   // exactly one REVALIDATE window.
-  const since = Date.parse(baseline.asOf);
   const window = REVALIDATE * 1000;
   const until = Math.floor(Date.now() / window) * window;
+
+  // Hobby refuses any `since` older than 31 days outright - HTTP 400, not a
+  // truncated window - so a baseline left un-refreshed past that point does
+  // not merely undercount: every request fails and the number freezes at the
+  // committed floor with nothing on the page to say so. Clamping keeps the
+  // counter live. The traffic between `asOf` and the clamp is genuinely gone,
+  // which is the whole reason `npm run refresh-visitors` wants running monthly.
+  //
+  // The floor is snapped to the same hourly grid as `until`: the URL is the
+  // cache key, and a `since` that slid forward every render would miss the
+  // cache on every request.
+  const floor = Math.floor((Date.now() - RETENTION_MS) / window) * window;
+  const since = Math.max(Date.parse(baseline.asOf), floor);
 
   // Snapping can land `until` before `since` for up to an hour after the
   // baseline is rolled forward, which the API rejects as an invalid range.

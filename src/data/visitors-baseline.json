@@ -1,6 +1,6 @@
 {
   "_comment": "Rolled forward by `npm run refresh-visitors`. Vercel's Hobby plan only guarantees a 1-month reporting window, so the all-time figure cannot be read from the API forever. This file is the committed floor: the total as of `asOf`, to which the fetcher adds everything the API reports since that instant. Refresh it at least monthly or the window will slide past `asOf` and undercount.",
-  "asOf": "2026-11-28T09:35:04.199Z",
-  "visitors": 4235,
-  "pageviews": 7618
+  "asOf": "2027-01-02T04:33:03.973Z",
+  "visitors": 4405,
+  "pageviews": 7903
 }

@@ -39,9 +39,27 @@ if (!token || !projectId) {
 const baseline = JSON.parse(readFileSync(OUT, "utf8"));
 const now = new Date();
 
+// Hobby serves the latest 31 days and rejects anything older outright, so an
+// un-refreshed baseline cannot simply be asked for its whole span - the call
+// 400s and the script that exists to fix the problem is the one thing that
+// cannot run. Clamp instead, and say plainly what was lost.
+const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+const asOf = Date.parse(baseline.asOf);
+const floor = now.getTime() - RETENTION_MS;
+const since = Math.max(asOf, floor);
+const missedDays = Math.round((since - asOf) / 86400000);
+
+if (missedDays > 0) {
+  console.warn(
+    `Warning: the baseline is ${Math.round((now.getTime() - asOf) / 86400000)} days old, ` +
+      `past the ${RETENTION_MS / 86400000}-day window. Roughly ${missedDays} day(s) of ` +
+      `traffic are no longer reportable and are not counted below.`,
+  );
+}
+
 const url = new URL("https://api.vercel.com/v1/query/web-analytics/visits/count");
 url.searchParams.set("projectId", projectId);
-url.searchParams.set("since", String(Date.parse(baseline.asOf)));
+url.searchParams.set("since", String(since));
 url.searchParams.set("until", String(now.getTime()));
 
 const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
